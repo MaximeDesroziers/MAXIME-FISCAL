@@ -40,8 +40,8 @@
         <div class="sidebar-note">
           <span class="status-dot"></span>
           <div>
-            <strong>Mode démonstration</strong>
-            <span>Données entièrement fictives</span>
+            <strong id="data-mode-title">Mode démonstration</strong>
+            <span id="data-mode-description">Données entièrement fictives</span>
           </div>
         </div>
       </aside>
@@ -65,6 +65,11 @@
                 <option value="2024">Exercice 2024</option>
               </select>
             </label>
+            <button class="button button-secondary" id="import-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 15v5h14v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              Importer
+            </button>
+            <input type="file" id="data-import" accept=".json,application/json" aria-label="Importer un fichier de données JSON" hidden />
             <button class="button button-secondary" id="export-button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v5h14v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
               Exporter
@@ -80,6 +85,8 @@
           </div>
           <span class="update-badge"><span class="status-dot"></span>Données à jour</span>
         </section>
+
+        <p class="import-status" id="import-status" role="status" aria-live="polite" hidden></p>
 
         <section class="stats-grid" aria-label="Indicateurs clés">
           <article class="stat-card stat-card-primary">
@@ -132,7 +139,7 @@
               <span class="trend-positive" id="asset-trend"></span>
             </div>
             <div class="bar-chart" id="asset-chart" role="img" aria-label="Évolution du patrimoine sur cinq ans"></div>
-            <div class="chart-footer"><span>2021</span><span>2025</span></div>
+            <div class="chart-footer"><span id="chart-start-year"></span><span id="chart-end-year"></span></div>
           </article>
         </section>
 
@@ -197,8 +204,8 @@
         </section>
 
         <footer class="footer">
-          <p>Données fictives à des fins de démonstration. Ceci ne constitue pas un conseil fiscal.</p>
-          <span>Fiscal • Démonstration</span>
+          <p id="footer-disclaimer">Données fictives à des fins de démonstration. Ceci ne constitue pas un conseil fiscal.</p>
+          <span id="footer-mode">Fiscal • Démonstration</span>
         </footer>
       </main>
     </div>
