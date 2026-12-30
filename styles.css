@@ -301,6 +301,23 @@ svg {
   margin: 0;
 }
 
+.import-status {
+  margin: -8px 0 20px;
+  padding: 12px 15px;
+  border: 1px solid #dcefe9;
+  border-radius: 11px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.import-status-error {
+  border-color: #f1d4d4;
+  background: #fff0f0;
+  color: #a33a3a;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -759,7 +776,21 @@ td:nth-child(2) {
   }
 
   .topbar {
+    flex-direction: column;
     margin-bottom: 26px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .period-select {
+    flex: 1;
+  }
+
+  .period-select select {
+    width: 100%;
   }
 
   .topbar-actions .button {
