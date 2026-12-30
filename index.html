@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tableau de bord fiscal de démonstration avec des données fictives." />
+    <title>Fiscal — Vue d’ensemble</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Fiscal, accueil">
+          <span class="brand-mark">F</span>
+          <span>fiscal<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="nav" aria-label="Navigation principale">
+          <a class="nav-link active" href="#overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" /></svg>
+            Vue d’ensemble
+          </a>
+          <a class="nav-link" href="#revenus">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3V7Zm3-4h12v4H6V3Zm3 9v2h6v-2H9Z" /></svg>
+            Revenus
+          </a>
+          <a class="nav-link" href="#patrimoine">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5v4l-9 5-9-5v-4Z" /></svg>
+            Patrimoine
+          </a>
+          <a class="nav-link" href="#entreprise">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13h-6v-6h-4v6H4Z" /></svg>
+            Entreprise
+          </a>
+          <a class="nav-link" href="#placements">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9h4v10H4Zm6 0V4h4v15h-4Zm6 0v-7h4v7h-4Z" /></svg>
+            Placements
+          </a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Mode démonstration</strong>
+            <span>Données entièrement fictives</span>
+          </div>
+        </div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Fermer le menu"></button>
+      <main class="main" id="overview">
+        <header class="topbar">
+          <div class="topbar-title">
+            <button class="icon-button menu-button" id="menu-button" aria-label="Ouvrir le menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z" /></svg>
+            </button>
+            <div>
+              <p class="eyebrow">Espace personnel</p>
+              <h1>Vue d’ensemble</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <label class="period-select">
+              <span class="sr-only">Exercice</span>
+              <select id="year-select">
+                <option value="2025">Exercice 2025</option>
+                <option value="2024">Exercice 2024</option>
+              </select>
+            </label>
+            <button class="button button-secondary" id="export-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v5h14v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              Exporter
+            </button>
+          </div>
+        </header>
+
+        <section class="welcome-row" aria-labelledby="welcome-title">
+          <div>
+            <p class="section-kicker">Synthèse globale</p>
+            <h2 id="welcome-title">Votre situation fiscale en un coup d’œil</h2>
+            <p>Revenus, patrimoine et investissements au même endroit.</p>
+          </div>
+          <span class="update-badge"><span class="status-dot"></span>Données à jour</span>
+        </section>
+
+        <section class="stats-grid" aria-label="Indicateurs clés">
+          <article class="stat-card stat-card-primary">
+            <div class="stat-label"><span>Revenu global imposable</span><span class="stat-icon">€</span></div>
+            <strong class="stat-value" id="global-income"></strong>
+            <p><span class="trend-positive" id="income-trend"></span> par rapport à l’année précédente</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label"><span>Revenus personnels</span><span class="stat-icon stat-icon-purple">€</span></div>
+            <strong class="stat-value" id="personal-income"></strong>
+            <p id="personal-income-detail"></p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label"><span>Patimoine brut</span><span class="stat-icon stat-icon-green">€</span></div>
+            <strong class="stat-value" id="total-assets"></strong>
+            <p id="net-worth-detail"></p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label"><span>Valeur de l’entreprise</span><span class="stat-icon stat-icon-orange">€</span></div>
+            <strong class="stat-value" id="business-value"></strong>
+            <p id="business-value-detail"></p>
+          </article>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Analyses graphiques">
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <p class="section-kicker">Analyse</p>
+                <h3>Répartition des revenus</h3>
+              </div>
+              <span class="tag" id="income-year-tag"></span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut" id="income-donut" role="img" aria-label="Répartition des revenus">
+                <div class="donut-center">
+                  <strong id="donut-total"></strong>
+                  <span>Total</span>
+                </div>
+              </div>
+              <div class="legend" id="income-legend"></div>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <p class="section-kicker">Tendance</p>
+                <h3>Évolution du patrimoine</h3>
+              </div>
+              <span class="trend-positive" id="asset-trend"></span>
+            </div>
+            <div class="bar-chart" id="asset-chart" role="img" aria-label="Évolution du patrimoine sur cinq ans"></div>
+            <div class="chart-footer"><span>2021</span><span>2025</span></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid dashboard-grid-secondary">
+          <article class="card" id="revenus">
+            <div class="card-header">
+              <div>
+                <p class="section-kicker">Revenus</p>
+                <h3>Sources de revenus</h3>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr><th>Source</th><th>Type</th><th class="align-right">Montant</th></tr>
+                </thead>
+                <tbody id="income-table"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card" id="patrimoine">
+            <div class="card-header">
+              <div>
+                <p class="section-kicker">Patrimoine</p>
+                <h3>Allocation patrimoniale</h3>
+              </div>
+              <strong class="header-metric" id="net-worth"></strong>
+            </div>
+            <div class="asset-list" id="asset-list"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid dashboard-grid-secondary" id="entreprise">
+          <article class="card feature-card">
+            <div class="feature-icon feature-icon-orange">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13h-6v-6h-4v6H4Z" /></svg>
+            </div>
+            <div class="feature-content">
+              <p class="section-kicker">Entreprise</p>
+              <h3 id="company-name"></h3>
+              <p id="company-description"></p>
+              <div class="feature-metrics">
+                <div><span>Valeur estimée</span><strong id="company-value"></strong></div>
+                <div><span>Revenu net</span><strong id="company-income"></strong></div>
+              </div>
+            </div>
+          </article>
+          <article class="card feature-card" id="placements">
+            <div class="feature-icon feature-icon-green">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9h4v10H4Zm6 0V4h4v15h-4Zm6 0v-7h4v7h-4Z" /></svg>
+            </div>
+            <div class="feature-content">
+              <p class="section-kicker">Placements</p>
+              <h3 id="placement-label"></h3>
+              <p>Performances et exposition de vos investissements financiers.</p>
+              <div class="feature-metrics">
+                <div><span>Capital investi</span><strong id="placement-value"></strong></div>
+                <div><span>Performance</span><strong class="trend-positive" id="placement-performance"></strong></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <footer class="footer">
+          <p>Données fictives à des fins de démonstration. Ceci ne constitue pas un conseil fiscal.</p>
+          <span>Fiscal • Démonstration</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
